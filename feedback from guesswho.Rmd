@@ -1,0 +1,62 @@
+---
+title: "Peer_feedback"
+author: "guesswho"
+date: "2026-12-11"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+#Part 1: What we did to get the code run on our laptop (Sorry i know this is not part of the feedback but Simon asked us to write it, you can just ignore)
+here::i_am("carriage256_processing.Rmd")
+data_dir <- here::here("data")
+
+#1.replacing with 
+DATA <- read.xlsx(file.path(data_dir, "DATA.xlsx"))
+A <- read.xlsx(file.path(data_dir, "A.xlsx"))
+B <- read.xlsx(file.path(data_dir, "B.xlsx"))
+P <- read.xlsx(file.path(data_dir, "P.xlsx"))
+SouthEast <- read.xlsx(file.path(data_dir, "SouthEast.xlsx"))
+
+#2.replacing with 
+write.xlsx(Total.cleansed, file = file.path(data_dir, "Data_cleaned.xlsx"))
+
+#3.replacing with:
+data_dir <- here::here("404FILENOTFOUND")
+
+#4. replaing with:
+Z.select <- DATA %>% transmute(Region = region,Age = age,PH = physical,MH = mental_health_issue, Belief = belief)
+
+
+#Part 2: feedback for data processing
+Code was easy to follow with clear sections. Selecting common columns before combining the datasets and standardising the yes/no labels were useful steps.
+
+To use our team’s data, we needed to change the import and column names, so a short explanation of the expected input files would help (but not a big deal). One thing I would check is the handling of missing responses. The combined health variable can assign 1 even when a response is missing and neither response confirms a health issue. It would be clearer to code 1 when either response is yes, 0 when both are no, and leave the remaining cases missing. Unrecognised belief responses could also be coded as no.
+
+Checking the response labels after cleaning, including extra spaces, would help catch unexpected values. It would also be useful to report how many rows were removed because of missing age and explain that exclusion.(Definetely not a big deal, just writing this in case you don't have enough to write for the reflective assessment)
+
+
+
+#Part 3: feedback for data analysis
+Question 1 feedback:
+
+The model is set up correctly as a binomial glm(), with the outcome as a factor and adjusting for age is sensible. We thought starting a second model with physical and mental health separately is a good idea. We thought to improve question 1 you could report odds ratios with 95% confidence intervals, not log-odds and p-values. As written, it has Belief_Encoded with a capital E and an empty data =, so it fails if uncommented. On our data (without B), the physical OR was 0.75 (0.42–1.31) and the mental OR 0.65 (0.40–1.05). Neither was clearly linked to belief on its own, which is worth reporting alongside the combined model. Comparing people with and without health issues is one reasonable reading. Looking only at people who have a health issue is another. A sentence explaining which you chose would help. At the moment summary(fitA), betaA and the table repeat similar numbers, and the results aren't interpreted anywhere.
+
+
+Question 2 feedback: 
+
+We thought Combining physical and mental health into Health_Issues gives a clear definition of health issues. The xtabs() and prop.table() are clear, simple ways to get counts and proportions.
+To improve we thought you could use the whole cohort, not only region Z. Also, add a 95% confidence interval with binom.test(). Additionally, you could adjust for factors, which the question asks for. A glm() of Health_Issues on age and region would do this. You could also consider reporting physical and mental separately as well. 17.2% had a physical and 31.6% a mental health issue. The combined figure hides that mental health issues were almost twice as common.
+
+
+Question 3 feedback: 
+
+Health_issues_worded makes the output easier to understand.
+The cross-tabulation provides an initial overview of how health issues are distributed across regions.
+
+The current prop.table() calculates proportions based on the overall sample size. If the aim is to compare the prevalence of health issues within each region, the proportions should be calculated separately for each region. The analysis should compare the sample characteristics with the population dataset, using relevant variables available in both datasets (e.g. age, gender and region), to assess how representative the sample is. The results may be presented in a more clear comparative table.
+
+
+
