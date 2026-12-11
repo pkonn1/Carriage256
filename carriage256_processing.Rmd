@@ -8,10 +8,16 @@ date: "2026-12-11"
 knitr::opts_chunk$set(echo = TRUE)
 library('openxlsx')
 library('here')
+library('dplyr')
 ```
 
 ## Data Load
 ```{r load, echo=FALSE}
+DATA <- read.xlsx(here("data","DATA.xlsx"))
+# Adding new variable Health issues:
+Cleaned_Data <- DATA %>% mutate(
+  Health_Issues = case_when(Current_Mental_Health_Issue == "No" & Current_Physical_Health_Issue == "No" ~ 'No', TRUE ~ 'Yes')
+)
 
 ```
 
