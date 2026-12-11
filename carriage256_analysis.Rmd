@@ -7,7 +7,8 @@ date: "2026-12-11"
 ```{r setup, include=FALSE}
 library("here")
 library("openxlsx")
-DATA_test <- read.xlsx(xlsxFile=here("data","DATA_test.xlsx"))
+library(kableExtra)
+Total.cleansed <- read.xlsx(xlsxFile=here("data","DATA_cleaned.xlsx"))
 
 
 ```
@@ -18,30 +19,29 @@ DATA_test <- read.xlsx(xlsxFile=here("data","DATA_test.xlsx"))
 
 #Conduct a binomial regression (hint: glm() function) to assess whether individuals with on-going health issues believe their condition will get worse while waiting for treatment.
 
-fitA<-glm(Belief_Encoded~Health_Issues+Age,data=DATA_test,family=binomial)
+
+fitA<-glm(Belief_encoded~Health_Issues+Age,data=Total.cleansed,family=binomial)
 summary(fitA)
 
-#betaA<-coef(fitA)
-#betaA
+betaA<-coef(fitA)
+betaA
 
-#coeff_summary_A <- summary(fitA)$coefficients
+coeff_summary_A <- summary(fitA)$coefficients
 
-#CIs_A <- confint(fitA)
 
-#results_table_A <- data.frame(
-#  Coefficient = coef(fitA),
-#  Lower_CI = CIs_A[, 1],
-#  Upper_CI = CIs_A[, 2],
-#  P_Value = coeff_summary_A[, "Pr(>|t|)"]
-#)
+results_table_A <- data.frame(
+  Coefficient = coef(fitA),
+  P_Value = coeff_summary_A[, "Pr(>|z|)"]
+)
 
-#kable(results_table_A,
-#      col.names=c("Estimate", "Lower 95% CI", "Upper 95% CI", "p-value"),
-#      align = "c")
+kable(results_table_A,
+      col.names=c("Estimate", "p-value"),
+      align = "c")
 
 
 #fitB<-glm(Belief_Encoded~PH+MH+Age,data=,family=binomial)
 #summary(fitB)
+
 
 
 
@@ -54,9 +54,12 @@ summary(fitA)
 
 #Assess the prevalence of health issues in the cohort (adjusting for factors).
 
-#table(DATA_test)
-#summary(DATA_test)
+xtabs(Health_Issues~Belief, data=Total.cleansed)
 
+#table(DATA_test)
+
+summary(Total.cleansed)
+table(Total.cleansed)
 
 #xtabs(DATA_test$PH)
 
