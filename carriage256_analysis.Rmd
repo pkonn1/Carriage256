@@ -7,19 +7,44 @@ date: "2026-12-11"
 ```{r setup, include=FALSE}
 library("here")
 library("openxlsx")
-DATA <- read.xlsx(xlsxFile=here("data","cleaned_data.xlsx"))
+DATA_test <- read.xlsx(xlsxFile=here("data","DATA_test.xlsx"))
 
 
 ```
 
 ## Analysis
-
 ```{r RQ1}
 #RQ1: A.xlsx, B.xlsx, P.xlsx, SouthEast.xlsx, TEAM-DATA
 
 #Conduct a binomial regression (hint: glm() function) to assess whether individuals with on-going health issues believe their condition will get worse while waiting for treatment.
 
-?glm()
+fitA<-glm(Belief_Encoded~Health_Issues+Age,data=DATA_test,family=binomial)
+summary(fitA)
+
+#betaA<-coef(fitA)
+#betaA
+
+#coeff_summary_A <- summary(fitA)$coefficients
+
+#CIs_A <- confint(fitA)
+
+#results_table_A <- data.frame(
+#  Coefficient = coef(fitA),
+#  Lower_CI = CIs_A[, 1],
+#  Upper_CI = CIs_A[, 2],
+#  P_Value = coeff_summary_A[, "Pr(>|t|)"]
+#)
+
+#kable(results_table_A,
+#      col.names=c("Estimate", "Lower 95% CI", "Upper 95% CI", "p-value"),
+#      align = "c")
+
+
+#fitB<-glm(Belief_Encoded~PH+MH+Age,data=,family=binomial)
+#summary(fitB)
+
+
+
 
 ```
 
@@ -27,8 +52,16 @@ DATA <- read.xlsx(xlsxFile=here("data","cleaned_data.xlsx"))
 ```{r RQ2}
 #RQ2: A.xlsx, B.xlsx, P.xlsx, SouthEast.xlsx, TEAM-DATA
 
-
 #Assess the prevalence of health issues in the cohort (adjusting for factors).
+
+#table(DATA_test)
+#summary(DATA_test)
+
+
+#xtabs(DATA_test$PH)
+
+
+#Prevalence in Region Z of health issues
 
 ```
 
@@ -36,6 +69,18 @@ DATA <- read.xlsx(xlsxFile=here("data","cleaned_data.xlsx"))
 #RQ3: A.xlsx, B.xlsx, P.xlsx, SouthEast.xlsx, TEAM-DATA, POP.rds
 
 #Assess how representative the sample is compared to the population.
+
+
+
+#Health.Prevlance.A <- nrow(PH == "Yes")
+
+#Health.Prevalence.B <-
+
+#Health.Prevalence.P <-
+
+#Health.Prevalence.SouthEast <-
+
+
 
 ```
 
