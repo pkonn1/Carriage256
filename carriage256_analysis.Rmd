@@ -59,11 +59,9 @@ z.cleansed <- subset(Total.cleansed, Region == 'Z' )
 
 xtabs(~Health_Issues, data=z.cleansed)
 
-prop.table(xtabs(~Health_Issues, data=z.cleansed)
+prop.table(xtabs(~ Health_Issues, data=z.cleansed)
 )
 
-summary(Total.cleansed)
-table(Total.cleansed)
 ```
 
 ```{r RQ3, echo = FALSE}
