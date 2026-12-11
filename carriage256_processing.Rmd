@@ -78,5 +78,8 @@ Total.cleansed$Health_Issues <- as.factor(Total.cleansed$Health_Issues)
 
 #Remove NA ages 
 Total.cleansed <- subset(Total.cleansed, !is.na(Age))
+
+#save xlsx file
+write.xlsx(Total.cleansed, file=here("data","Data_cleaned.xlsx"))
 ```
 
