@@ -5,10 +5,14 @@ date: "2026-12-11"
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+library("here")
+library("openxlsx")
+DATA <- read.xlsx(xlsxFile=here("data","cleaned_data.xlsx"))
+
+
 ```
 
-## R Markdown
+## Analysis
 
 ```{r RQ1}
 #RQ1: A.xlsx, B.xlsx, P.xlsx, SouthEast.xlsx, TEAM-DATA
@@ -32,6 +36,11 @@ knitr::opts_chunk$set(echo = TRUE)
 #RQ3: A.xlsx, B.xlsx, P.xlsx, SouthEast.xlsx, TEAM-DATA, POP.rds
 
 #Assess how representative the sample is compared to the population.
+
+```
+
+## Visual Output
+```{r}
 
 ```
 
