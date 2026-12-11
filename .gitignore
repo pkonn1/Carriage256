@@ -1,3 +1,9 @@
+
+*.csv
+*.xlsx
+*.html
+
+
 # History files
 .Rhistory
 .Rapp.history
