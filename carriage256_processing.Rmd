@@ -14,20 +14,69 @@ library('dplyr')
 ## Data Load
 ```{r load, echo=FALSE}
 DATA <- read.xlsx(here("data","DATA.xlsx"))
-# Adding new variable Health issues:
-Cleaned_Data <- DATA %>% mutate(
-  Health_Issues = case_when(Current_Mental_Health_Issue == "No" & Current_Physical_Health_Issue == "No" ~ 'No', TRUE ~ 'Yes')
+A <- read.xlsx(here("data","A.xlsx"))
+B <- read.xlsx(here("data","B.xlsx"))
+P <- read.xlsx(here("data","P.xlsx"))
+SouthEast <- read.xlsx(here("data","SouthEast.xlsx"))
+
+
+# Select common columns
+Z.select <- subset(DATA, select = c('Region', 'Age', 'PH', 'MH', 'Belief'))
+A.select <- subset(A, select = c('Region', 'Age', 'PH', 'MH', 'Belief'))
+B.select <- subset(B, select = c('Region', 'Age', 'PH', 'MH', 'Belief'))
+P.select <- subset(P, select = c('Region', 'Age', 'PH', 'MH', 'Belief'))
+SouthEast.new <- SouthEast %>% mutate(
+  PH = Phusical, 
+  MH = Mental
 )
+SE.select <- subset(SouthEast.new, select = c('Region', 'Age', 'PH', 'MH', 'Belief'))
+
+#Bind all
+Total <- rbind(A.select, B.select, P.select, Z.select, SE.select)
 
 ```
 
 ## Data Cleanse
 ```{r cleanse, echo=FALSE}
+#Convert strings to upper. 
+Total$Belief <- toupper(Total$Belief)
+Total$MH <- toupper(Total$MH)
+Total$PH <- toupper(Total$PH)
+Total$Region <- toupper(Total$Region)
 
+# consistent yes no labels. 
+Total.cleansed <- Total %>% mutate(
+  Belief.new = case_when(Belief == 'NO' ~ 'N', 
+                         Belief == 'YES' ~ 'Y', 
+                         TRUE ~ Belief), 
+  MH.new = case_when(MH == 'NO' ~ 'N', 
+                         MH == 'YES' ~ 'Y', 
+                         MH == 'YESOFTEN' ~ 'Y', 
+                         MH == 'YESSOMETIMES' ~ 'Y', 
+                         TRUE ~ MH), 
+  PH.new = case_when(PH == 'NO' ~ 'N', 
+                         PH == 'YES' ~ 'Y', 
+                         PH == 'YESOFTEN' ~ 'Y', 
+                         PH == 'YESSOMETIMES' ~ 'Y', 
+                         TRUE ~ PH) 
+  
+)
+
+#select subset
+Total.cleansed <- subset(Total.cleansed, select = c('Region', 'Age', 'PH.new', 'MH.new', 'Belief.new'))
+#rename columns
+colnames(Total.cleansed) <- c('Region', 'Age', 'PH', 'MH', 'Belief')
+
+Total.cleansed <- Total.cleansed %>% mutate(
+   Belief_encoded = ifelse(Belief == "Y", 1, 0 ),
+   Health_Issues = case_when(MH == "N" & PH == "N" ~ 0, TRUE ~1)
+)
+
+#Factorise binary variables. 
+Total.cleansed$Belief_encoded <- as.factor(Total.cleansed$Belief_encoded)
+Total.cleansed$Health_Issues <- as.factor(Total.cleansed$Health_Issues)
+
+#Remove NA ages 
+Total.cleansed <- subset(Total.cleansed, !is.na(Age))
 ```
 
-
-## Data Reshaping
-```{r reshape, echo=FALSE}
-
-```
