@@ -8,7 +8,8 @@ date: "2026-12-11"
 library("here")
 library("openxlsx")
 library(kableExtra)
-Total.cleansed <- read.xlsx(xlsxFile=here("data","DATA_cleaned.xlsx"))
+library(dplyr)
+Total.cleansed <- read.xlsx(xlsxFile=here("data","Data_cleaned.xlsx"))
 
 
 ```
@@ -20,6 +21,7 @@ Total.cleansed <- read.xlsx(xlsxFile=here("data","DATA_cleaned.xlsx"))
 #Conduct a binomial regression (hint: glm() function) to assess whether individuals with on-going health issues believe their condition will get worse while waiting for treatment.
 
 
+Total.cleansed$Belief_encoded <- as.factor(Total.cleansed$Belief_encoded)
 fitA<-glm(Belief_encoded~Health_Issues+Age,data=Total.cleansed,family=binomial)
 summary(fitA)
 
@@ -53,42 +55,27 @@ kable(results_table_A,
 #RQ2: A.xlsx, B.xlsx, P.xlsx, SouthEast.xlsx, TEAM-DATA
 
 #Assess the prevalence of health issues in the cohort (adjusting for factors).
+z.cleansed <- subset(Total.cleansed, Region == 'Z' )
 
-xtabs(Health_Issues~Belief, data=Total.cleansed)
+xtabs(~Health_Issues, data=z.cleansed)
 
-#table(DATA_test)
+prop.table(xtabs(~Health_Issues, data=z.cleansed)
+)
 
 summary(Total.cleansed)
 table(Total.cleansed)
-
-#xtabs(DATA_test$PH)
-
-
-#Prevalence in Region Z of health issues
-
 ```
 
-```{r RQ3}
+```{r RQ3, echo = FALSE}
 #RQ3: A.xlsx, B.xlsx, P.xlsx, SouthEast.xlsx, TEAM-DATA, POP.rds
 
-#Assess how representative the sample is compared to the population.
 
 
-
-#Health.Prevlance.A <- nrow(PH == "Yes")
-
-#Health.Prevalence.B <-
-
-#Health.Prevalence.P <-
-
-#Health.Prevalence.SouthEast <-
-
-
-
-```
-
-## Visual Output
-```{r}
+Total.cleansed <- Total.cleansed %>% mutate(
+  Health_issues_worded = ifelse(Health_Issues == 0, "No Health Issues", "Health Issues")
+)
+prop.table(xtabs(~Health_issues_worded + Region, data = Total.cleansed))
+Comparative.table <- data.frame()
 
 ```
 
